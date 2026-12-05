@@ -30,4 +30,4 @@ words:
   - { lemma: mata,          pos: verb, level: B2, gloss: "to feed" }
   - { lemma: vända,         pos: verb, level: B2, gloss: "to turn" }
   # how someone is
-  - { lemma: förvirrad,     pos: adj,  level: B2, gloss: confused }
+  - { lemma: förvirrad,     pos: adj,  level: B2, gloss: confused, picture: forvirrad }

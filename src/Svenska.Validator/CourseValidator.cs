@@ -47,6 +47,7 @@ public sealed class CourseValidator
         validator.CheckTags();
         validator.CheckFrames();
         validator.CheckPacks();
+        validator.CheckPictureSets();
         validator.CheckUnits();
         validator.CheckGenerated();
         validator.CheckReuse();
@@ -189,6 +190,7 @@ public sealed class CourseValidator
     private void CheckGenerated()
     {
         CheckThemeFiles();
+        CheckPictureFiles();
         foreach (var unit in _course.Units)
         {
             var file = $"generated/{unit.Id}.yaml";
@@ -244,6 +246,9 @@ public sealed class CourseValidator
                 };
                 foreach (var tag in word.Tags.Where(t => !allowed.Contains(t)))
                     Error(file, $"'{word.Lemma}': tag '{tag}' is not a {word.Pos} tag in tags.yaml", 7);
+
+                if (word.Picture != null)
+                    CheckPicture(file, word);
             }
         }
 
@@ -310,6 +315,124 @@ public sealed class CourseValidator
             Warning(pack.Scene, $"elements that no word of the pack points to: {string.Join(", ", unused)}");
     }
 
+    // ---- pictures ----
+
+    /// <summary>A word's picture: a noun or an adjective, and both drawings (one, several) are there.</summary>
+    private void CheckPicture(string file, Word word)
+    {
+        if (ExerciseText.PictureFormsOf(word.Pos).Length == 0)
+            Error(file, $"'{word.Lemma}': only nouns and adjectives have pictures");
+        if (!System.Text.RegularExpressions.Regex.IsMatch(word.Picture!, "^[a-z0-9-]+$"))
+        {
+            Error(file, $"'{word.Lemma}': picture '{word.Picture}' must be a file name of a-z, 0-9 and -");
+            return;
+        }
+        if (_contentDir == null)
+            return;
+        foreach (var name in new[] { word.Picture, word.Picture + "-many" })
+        {
+            var relative = $"pictures/{name}.svg";
+            var path = Path.Combine(_contentDir, relative);
+            if (!File.Exists(path))
+            {
+                Error(file, $"'{word.Lemma}': {relative} is missing");
+                continue;
+            }
+            try
+            {
+                System.Xml.Linq.XDocument.Load(path);
+            }
+            catch (System.Xml.XmlException e)
+            {
+                Error(relative, $"is not valid SVG: {e.Message}");
+            }
+        }
+    }
+
+    /// <summary>pictures.yaml: every set has an id and titles, and only pack words with pictures.</summary>
+    private void CheckPictureSets()
+    {
+        const string file = "pictures.yaml";
+        foreach (var id in Duplicates(_course.PictureSets.Select(s => s.Id)))
+            Error(file, $"picture set '{id}' is defined twice");
+        foreach (var set in _course.PictureSets)
+        {
+            if (!System.Text.RegularExpressions.Regex.IsMatch(set.Id, "^[a-z0-9-]+$")
+                || string.IsNullOrWhiteSpace(set.Title) || string.IsNullOrWhiteSpace(set.En))
+                Error(file, $"picture set '{set.Id}' needs an id (a-z, 0-9, -), a title and en");
+            foreach (var lemma in Duplicates(set.Words))
+                Error(file, $"{set.Id}: '{lemma}' is listed twice");
+            foreach (var lemma in set.Words)
+            {
+                if (!_words.TryGetValue(lemma, out var word))
+                    Error(file, $"{set.Id}: '{lemma}' is in no theme pack", 6);
+                else if (word.Picture == null)
+                    Error(file, $"{set.Id}: '{lemma}' has no picture in its pack");
+            }
+            if (set.Words.Count < 3)
+                Error(file, $"{set.Id}: a picture set needs at least three words");
+        }
+    }
+
+    /// <summary>The picture practice files, checked like the theme files: by generating them again.</summary>
+    private void CheckPictureFiles()
+    {
+        var allGrammar = _grammar.Keys.ToHashSet();
+        foreach (var set in _course.PictureSets)
+        {
+            var id = DrillGenerator.PicturePrefix + set.Id;
+            var file = $"generated/{id}.yaml";
+            foreach (var item in _course.Generated.FirstOrDefault(g => g.Unit == id)?.Items ?? [])
+                CheckItem(new Unit { Id = id }, file, item, allGrammar);
+
+            if (_saldo == null || _contentDir == null)
+                continue;
+            var path = Path.Combine(_contentDir, "generated", id + ".yaml");
+            if (!File.Exists(path))
+                Error(file, "is missing; run the generator", 8);
+            else if (File.ReadAllText(path).ReplaceLineEndings("\n")
+                     != DrillGenerator.ToYaml(new DrillGenerator(_course, _saldo).GeneratePictures(set).File))
+                Error(file, "is out of date with its inputs; run the generator", 8);
+        }
+    }
+
+    /// <summary>A picture item: a word with a picture, a picture form, and what is heard is that form.</summary>
+    private void CheckPictureItem(string file, ExerciseItem item, string name)
+    {
+        if (item.Lemma == null || !_words.TryGetValue(item.Lemma, out var word) || word.Picture == null)
+        {
+            Error(file, $"{name}: needs lemma, a pack word with a picture");
+            return;
+        }
+        var forms = ExerciseText.PictureFormsOf(word.Pos);
+        if (item.Form == null || !forms.Contains(item.Form))
+            Error(file, $"{name}: form must be one of {string.Join(", ", forms)}");
+        if (string.IsNullOrWhiteSpace(item.Sv))
+            Error(file, $"{name}: needs sv, the form that is heard");
+        else if (_saldo != null && item.Form != null && !WordForms.PictureForm(word, item.Form, _saldo).Contains(item.Sv))
+            Error(file, $"{name}: '{item.Sv}' is not the {WordForms.Label(item.Form)} form of '{item.Lemma}'");
+
+        if (item.Type == ExerciseText.PictureWrite)
+        {
+            if (item.Answer != item.Sv)
+                Error(file, $"{name}: answer must be what is heard (sv)");
+            return;
+        }
+        if (item.Options.Count < 2 || item.Options.Distinct().Count() != item.Options.Count)
+            Error(file, $"{name}: needs at least two different options");
+        if (!item.Options.Contains(item.Answer ?? ""))
+            Error(file, $"{name}: answer '{item.Answer}' is not one of the options");
+        foreach (var option in item.Options)
+        {
+            if (ExerciseText.ParsePictureOption(option) is not { } parsed)
+                Error(file, $"{name}: option '{option}' must be <lemma>:one or <lemma>:many");
+            else if (!_words.TryGetValue(parsed.Lemma, out var shown) || shown.Picture == null)
+                Error(file, $"{name}: option '{option}' is not a word with a picture");
+        }
+        if (item.Form != null && item.Answer != ExerciseText.PictureOption(item.Lemma, ExerciseText.IsPluralForm(item.Form)))
+            Error(file, $"{name}: answer must be {ExerciseText.PictureOption(item.Lemma, ExerciseText.IsPluralForm(item.Form))}");
+    }
+
     // ---- units ----
 
     private void CheckUnits()
@@ -317,8 +440,9 @@ public sealed class CourseValidator
         foreach (var id in Duplicates(_course.Units.Select(u => u.Id)))
             Error("units", $"unit id '{id}' is used twice");
         foreach (var generated in _course.Generated.Where(g => _course.Units.All(u => u.Id != g.Unit)
-                     && _course.Packs.All(p => DrillGenerator.ThemePrefix + p.Theme != g.Unit)))
-            Error($"generated/{generated.Unit}", "there is no unit or theme pack with this id");
+                     && _course.Packs.All(p => DrillGenerator.ThemePrefix + p.Theme != g.Unit)
+                     && _course.PictureSets.All(s => DrillGenerator.PicturePrefix + s.Id != g.Unit)))
+            Error($"generated/{generated.Unit}", "there is no unit, theme pack or picture set with this id");
 
         var introduced = new HashSet<string>();
         var phrasesSoFar = new HashSet<string>();
@@ -514,6 +638,11 @@ public sealed class CourseValidator
                     Error(file, $"{name}: needs en (what to write) and a checklist");
                 if (string.IsNullOrWhiteSpace(item.Sv))
                     Error(file, $"{name}: needs sv, one way to write it (shown afterwards)");
+                break;
+
+            case ExerciseText.PictureChoose:
+            case ExerciseText.PictureWrite:
+                CheckPictureItem(file, item, name);
                 break;
 
             default:
@@ -716,6 +845,7 @@ public sealed class CourseValidator
     private static string Describe(ExerciseItem item) =>
         item.Type == ExerciseText.Inflect ? $"inflect {item.Lemma}.{item.Form}"
         : item.Type == ExerciseText.SceneClick ? $"scene_click {item.Lemma}"
+        : item.Type is ExerciseText.PictureChoose or ExerciseText.PictureWrite ? $"{item.Type} {item.Lemma}.{item.Form}"
         : $"{item.Type} \"{item.Sv ?? item.Answer}\"";
 
     private static IEnumerable<string> Duplicates(IEnumerable<string> values) =>

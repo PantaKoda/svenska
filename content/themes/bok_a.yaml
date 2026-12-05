@@ -52,11 +52,11 @@ words:
   - { lemma: meny, pos: noun, gender: en, level: A1, gloss: "menu" }
   - { lemma: servitör, pos: noun, gender: en, level: A1, gloss: "waiter" }
   - { lemma: torg, pos: noun, gender: ett, level: A1, gloss: "square, market place" }
-  - { lemma: apelsin, pos: noun, gender: en, level: A1, gloss: "orange" }
-  - { lemma: päron, pos: noun, gender: ett, level: A1, gloss: "pear" }
-  - { lemma: gurka, pos: noun, gender: en, level: A1, gloss: "cucumber" }
-  - { lemma: lök, pos: noun, gender: en, level: A1, gloss: "onion" }
-  - { lemma: morot, pos: noun, gender: en, level: A1, gloss: "carrot" }
+  - { lemma: apelsin, pos: noun, gender: en, level: A1, gloss: "orange", picture: apelsin }
+  - { lemma: päron, pos: noun, gender: ett, level: A1, gloss: "pear", picture: paron }
+  - { lemma: gurka, pos: noun, gender: en, level: A1, gloss: "cucumber", picture: gurka }
+  - { lemma: lök, pos: noun, gender: en, level: A1, gloss: "onion", picture: lok }
+  - { lemma: morot, pos: noun, gender: en, level: A1, gloss: "carrot", picture: morot }
 
   # chapter 5: free time
   - { lemma: teater, pos: noun, gender: en, level: A2, gloss: "theatre" }
@@ -149,7 +149,7 @@ words:
   - { lemma: partner, pos: noun, gender: en, level: A2, gloss: "partner" }
   - { lemma: pojkvän, pos: noun, gender: en, level: A2, gloss: "boyfriend" }
   - { lemma: flickvän, pos: noun, gender: en, level: A2, gloss: "girlfriend" }
-  - { lemma: kär, pos: adj, level: A2, gloss: "in love" }
+  - { lemma: kär, pos: adj, level: A2, gloss: "in love", picture: kar }
   - { lemma: profil, pos: noun, gender: en, level: A2, gloss: "profile" }
   - { lemma: app, pos: noun, gender: en, level: A2, gloss: "app" }
   - { lemma: meddelande, pos: noun, gender: ett, level: A2, gloss: "message" }
@@ -171,7 +171,7 @@ words:
   - { lemma: sked, pos: noun, gender: en, level: A2, gloss: "spoon" }
   - { lemma: tallrik, pos: noun, gender: en, level: A2, gloss: "plate" }
   - { lemma: nota, pos: noun, gender: en, level: A2, gloss: "bill (at a restaurant)" }
-  - { lemma: hungrig, pos: adj, level: A2, gloss: "hungry" }
+  - { lemma: hungrig, pos: adj, level: A2, gloss: "hungry", picture: hungrig }
   - { lemma: törstig, pos: adj, level: A2, gloss: "thirsty" }
   - { lemma: mätt, pos: adj, level: A2, gloss: "full (after eating)" }
 

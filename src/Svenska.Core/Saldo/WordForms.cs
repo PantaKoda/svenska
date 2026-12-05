@@ -96,6 +96,19 @@ public static class WordForms
         return FormsOf(adjective, saldo).Where(f => f.Msd == msd).Select(f => f.Form).Distinct().ToList();
     }
 
+    /// <summary>
+    /// The form a picture exercise asks for: a noun form (en tomat, tomaten …) or, for an
+    /// adjective, the form for one person (one: arg) or several people (many: arga).
+    /// </summary>
+    public static IReadOnlyList<string> PictureForm(Word word, string form, ISaldoLexicon saldo) =>
+        word.Pos == "adj"
+            ? Agree(word, new Word { Pos = "noun", Gender = "en" }, form == "many" ? "pl" : "indef", saldo)
+            : Inflect(word, form, saldo);
+
+    /// <summary>The grammar point a picture form practises (null if none).</summary>
+    public static string? PictureGrammar(Word word, string form) =>
+        word.Pos == "adj" ? AgreementGrammar : GrammarOf(form);
+
     private static List<SaldoForm> FormsOf(Word word, ISaldoLexicon saldo) =>
         saldo.FormsOf(word.Lemma, SaldoPos.GetValueOrDefault(word.Pos))
             .Where(f => word.Gender == null || f.Gender == null || f.Gender.Split('/').Contains(word.Gender))

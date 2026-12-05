@@ -13,8 +13,8 @@ words:
   # being ill
   - { lemma: ont,   pos: noun, gender: ett, level: A1, gloss: "pain (jag har ont i … = my … hurts)",
       forms: { def: ontet } }
-  - { lemma: sjuk,  pos: adj,  level: A1, gloss: "ill, sick" }
-  - { lemma: trött, pos: adj,  level: A1, gloss: tired }
+  - { lemma: sjuk,  pos: adj,  level: A1, gloss: "ill, sick", picture: sjuk }
+  - { lemma: trött, pos: adj,  level: A1, gloss: tired, picture: trott }
   - { lemma: feber, pos: noun, gender: en, level: A1, gloss: fever }
 
   # getting help
@@ -64,7 +64,7 @@ words:
   - { lemma: ambulans,     pos: noun, gender: en,  level: B1, gloss: ambulance }
   - { lemma: akut,         pos: adj,  level: B1, gloss: "acute, urgent" }
   - { lemma: allvarlig,    pos: adj,  level: B1, gloss: serious }
-  - { lemma: orolig,       pos: adj,  level: B1, gloss: worried }
+  - { lemma: orolig,       pos: adj,  level: B1, gloss: worried, picture: orolig }
   - { lemma: illa,         pos: adv,  level: B1, gloss: "badly (må illa = feel sick)" }
   # B2: treatment and lifestyle
   - { lemma: behandling,  pos: noun, gender: en,  level: B2, gloss: treatment }

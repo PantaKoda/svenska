@@ -84,6 +84,8 @@ Levels: A1, A2, B1, B2, C1/C2 (CEFR). Build A1 and A2 first.
     stadning.yaml
   units/a1/04-matbutiken.yaml   one file per unit (authored layer + word selection)
   generated/a1-04.yaml    generator output (committed, do not edit by hand)
+  pictures.yaml           picture sets ("Frukt och grönt"): words practised with pictures
+  pictures/               one drawing per word: <name>.svg (one), <name>-many.svg (several)
   svg/                    scenes drawn in Inkscape
   audio/                  generated audio, named by hash (do not edit by hand)
 /data
@@ -91,6 +93,7 @@ Levels: A1, A2, B1, B2, C1/C2 (CEFR). Build A1 and A2 first.
 /tools
   saldo_to_sqlite.py      builds data/saldo.db from SALDO (already written)
   gen_audio.py            generates audio for every Swedish line in content/
+  pictures/draw.mjs       draws content/pictures/ (Node + rough.js; npm install, npm run draw)
 ```
 
 ---
@@ -182,6 +185,29 @@ frames:            # theme-specific frames (3–6 per theme), same syntax as fra
   å→a, ä→a, ö→o). Draw one group per word: `<g id="w-mjolk">…</g>`. A click counts for
   the smallest word element under it, so a thing may lie on top of another.
   `Svenska.App --scene content/svg/x.svg out.png` lists the elements it finds.
+- `picture` (nouns and adjectives) names the word's drawings in `content/pictures/`:
+  `<name>.svg` shows one thing or one person (200 x 200), `<name>-many.svg` several
+  (300 x 200), for the plural. An adjective is a feeling or a trait on a face (arg: one
+  angry face, arga: three angry people). Names are the lemma in ASCII
+  (`picture: rodbeta`). Hand-drawn style, plain SVG paths and no filters, so both apps
+  can draw them; `tools/pictures/draw.mjs` draws them (the faces: `faces.mjs`, one
+  recipe of brows, eyes, mouth and symbols per feeling), and any file may be replaced
+  by a hand-made drawing of the same size.
+
+### Picture sets (`content/pictures.yaml`)
+Words with pictures, practised together outside the unit order (phone app: "Pictures").
+```yaml
+- id: frukt-gront
+  title: "Frukt och grönt"
+  en: "Fruit and vegetables"
+  words: [äpple, banan, apelsin, ...]     # pack words with a picture, at least three
+```
+The generator writes `generated/pictures-<id>.yaml`: for every word and each of its
+picture forms one `picture_choose` and one `picture_write` item. A noun has the forms
+`a`, `def`, `pl`, `pl_def` (en tomat, tomaten, tomater, tomaterna); an adjective has
+`one` and `many` (arg, arga; ledsen, ledsna), grammar `adjective_agreement_basic`. The definite plural is always included (the owner's choice,
+2026-10-14): picture practice stands outside the level order. Where SALDO has two forms,
+the pack's `forms:` chooses (`ärta: { pl: ärtor, pl_def: ärtorna }`).
 
 ### Frames (`content/frames.yaml` and in packs)
 A frame is a sentence with slots. Generic frames work for every theme:
@@ -264,6 +290,8 @@ remove it when units 01–03 are written (M6).
 | `numbers` | listen | authored | hear a price/time/phone number, type the digits |
 | `dialogue` | listen + write | authored | scripted task: each turn choose or type a reply |
 | `free_write` | write | authored | short free text + checklist (no auto-grading yet) |
+| `picture_choose` | listen | core (picture sets) | hear and read a form, tap its picture (phone app) |
+| `picture_write` | listen + write | core (picture sets) | see the picture, hear the form, write it (phone app) |
 
 Fields per type (the four written types, settled in M1):
 - `dictation`: `sv` (played and expected), `en` (shown after checking).
@@ -286,6 +314,11 @@ Fields per type (the four written types, settled in M1):
 - `free_write`: `en` (what to write), `checklist` (what the learner checks their own
   text against), `sv` (one model text, shown afterwards; known words only). Nothing is
   graded: the learner writes, presses Ctrl+Enter, and compares. It counts as done.
+- `picture_choose`: `lemma`, `form`, `sv` (the form, heard and shown), `options` of
+  `<lemma>:one` / `<lemma>:many` (the word in both numbers and two other words),
+  `answer`. The picture shows the number; the sound and text tell definite or not.
+- `picture_write`: `lemma`, `form`, `sv` (heard), `answer` (= `sv`). The picture of one
+  or several things is shown.
 
 What is heard may contain a few words that are not known yet (rule 3). Give each one a
 meaning in the unit: `glosses: { bli: "det blir … = that comes to …" }`. The key is the
@@ -319,7 +352,8 @@ For unit U:
 
 Run it with `dotnet run --project src/Svenska.Generator`. It also writes
 `content/generated/theme-<pack>.yaml` for every theme pack: the checked pool that
-Theme practice draws from (made level by level, each word of the pack as focus).
+Theme practice draws from (made level by level, each word of the pack as focus), and
+`content/generated/pictures-<set>.yaml` for every picture set.
 `--theme stadning` prints one pack's drills without writing them.
 
 Generated files are committed and validated like any other content. The app draws

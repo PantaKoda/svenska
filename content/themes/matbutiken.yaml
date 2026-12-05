@@ -9,7 +9,7 @@ words:
   - { lemma: ost,   pos: noun, gender: en,  tags: [food],  level: A1, gloss: cheese, svg: w-ost }
   - { lemma: smör,  pos: noun, gender: ett, tags: [food],  level: A1, gloss: butter, svg: w-smor }
   - { lemma: ägg,   pos: noun, gender: ett, tags: [food],  level: A1, gloss: egg,    svg: w-agg }
-  - { lemma: äpple, pos: noun, gender: ett, tags: [food],  level: A1, gloss: apple,  svg: w-apple }
+  - { lemma: äpple, pos: noun, gender: ett, tags: [food],  level: A1, gloss: apple,  svg: w-apple, picture: apple }
 
   # at the checkout
   - { lemma: påse,   pos: noun, gender: en,  tags: [container], level: A1, gloss: bag,      svg: w-pase }
@@ -27,9 +27,9 @@ words:
 
 
   # A2: compare and choose
-  - { lemma: tomat,   pos: noun, gender: en,  tags: [food], level: A2, gloss: "tomato; pl: tomatoes" }
-  - { lemma: banan,   pos: noun, gender: en,  tags: [food], level: A2, gloss: banana }
-  - { lemma: potatis, pos: noun, gender: en,  tags: [food], level: A2, gloss: "potato; pl: potatoes", forms: { pl: potatisar } }
+  - { lemma: tomat,   pos: noun, gender: en,  tags: [food], level: A2, gloss: "tomato; pl: tomatoes", picture: tomat }
+  - { lemma: banan,   pos: noun, gender: en,  tags: [food], level: A2, gloss: banana, picture: banan }
+  - { lemma: potatis, pos: noun, gender: en,  tags: [food], level: A2, gloss: "potato; pl: potatoes", forms: { pl: potatisar }, picture: potatis }
   - { lemma: frukt,   pos: noun, gender: en,  tags: [food], level: A2, gloss: fruit }
   - { lemma: grönsak, pos: noun, gender: en,  tags: [food], level: A2, gloss: vegetable }
   - { lemma: kött,    pos: noun, gender: ett, tags: [food], level: A2, gloss: meat }
@@ -45,6 +45,18 @@ words:
   - { lemma: hitta,   pos: verb, tags: [action_object], level: A2, gloss: "to find; past: found; pp: found" }
   - { lemma: stänga,  pos: verb, level: A2, gloss: "to close; past: closed; pp: closed" }
   - { lemma: öppna,   pos: verb, level: A2, gloss: to open }
+  # A2: more fruit and vegetables, for the picture practice (pictures.yaml)
+  - { lemma: citron,   pos: noun, gender: en, tags: [food], level: A2, gloss: lemon, picture: citron }
+  - { lemma: vindruva, pos: noun, gender: en, tags: [food], level: A2, gloss: grape, picture: vindruva }
+  - { lemma: plommon,  pos: noun, gender: ett, tags: [food], level: A2, gloss: plum, picture: plommon }
+  - { lemma: melon,    pos: noun, gender: en, tags: [food], level: A2, gloss: melon, picture: melon }
+  - { lemma: kiwi,     pos: noun, gender: en, tags: [food], level: A2, gloss: kiwi, picture: kiwi }
+  - { lemma: paprika,  pos: noun, gender: en, tags: [food], level: A2, gloss: "pepper (bell pepper)", picture: paprika }
+  - { lemma: avokado,  pos: noun, gender: en, tags: [food], level: A2, gloss: "avocado; pl: avocados", picture: avokado }
+  - { lemma: rödbeta,  pos: noun, gender: en, tags: [food], level: A2, gloss: beetroot, picture: rodbeta }
+  # SALDO also has the older plural "ärter"; "ärtor" is the everyday one.
+  - { lemma: ärta,     pos: noun, gender: en, tags: [food], level: A2, gloss: pea, picture: arta,
+      forms: { pl: ärtor, pl_def: ärtorna } }
 
 
   # B1: complaints and returns
@@ -63,7 +75,7 @@ words:
   - { lemma: smaka,       pos: verb, level: B1, gloss: to taste }
   - { lemma: lukta,       pos: verb, level: B1, gloss: "to smell; past: smelled; pp: smelled" }
   - { lemma: gälla,       pos: verb, level: B1, gloss: "to be valid, to apply" }
-  - { lemma: nöjd,        pos: adj,  level: B1, gloss: "satisfied, pleased" }
+  - { lemma: nöjd,        pos: adj,  level: B1, gloss: "satisfied, pleased", picture: nojd }
   - { lemma: missnöjd,    pos: adj,  level: B1, gloss: dissatisfied }
   # B2: consumer rights
   - { lemma: konsument,   pos: noun, gender: en,  level: B2, gloss: consumer }

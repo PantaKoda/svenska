@@ -4,7 +4,8 @@ using Svenska.Core.Saldo;
 
 // Usage: Svenska.Generator [content-dir]
 //   Writes content/generated/<unit>.yaml for every unit with a `core` section, and
-//   content/generated/theme-<pack>.yaml for every theme pack (for Theme practice).
+//   content/generated/theme-<pack>.yaml for every theme pack (for Theme practice), and
+//   content/generated/pictures-<set>.yaml for every picture set (pictures.yaml).
 //
 // Usage: Svenska.Generator [content-dir] --theme <name> [--level A1]
 //   Prints the drills of one theme pack without writing them.

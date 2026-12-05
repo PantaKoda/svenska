@@ -35,6 +35,7 @@ public static class ContentLoader
             Packs = ReadAll<ThemePack>(contentDir, "themes", issues),
             Units = ReadAll<Unit>(contentDir, "units", issues),
             Generated = ReadAll<GeneratedFile>(contentDir, "generated", issues),
+            PictureSets = Read<List<PictureSet>>(contentDir, "pictures.yaml", issues, required: false) ?? [],
         };
         // The task units in course order, then the companion chapters book by book.
         course.Units = [.. course.Units.OrderBy(u => u.IsCompanion)

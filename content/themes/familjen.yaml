@@ -29,10 +29,10 @@ words:
   - { lemma: fira,       pos: verb, level: A2, gloss: to celebrate }
   - { lemma: fylla,      pos: verb, level: A2, gloss: "to turn (an age): hon fyller 70 år; to fill" }
   - { lemma: bjuda,      pos: verb, level: A2, gloss: "to invite; past: invited; pp: invited" }
-  - { lemma: glad,       pos: adj,  level: A2, gloss: happy }
-  - { lemma: ledsen,     pos: adj,  level: A2, gloss: sad }
+  - { lemma: glad,       pos: adj,  level: A2, gloss: happy, picture: glad }
+  - { lemma: ledsen,     pos: adj,  level: A2, gloss: sad, picture: ledsen }
   - { lemma: ung,        pos: adj,  level: A2, gloss: young }
-  - { lemma: snäll,      pos: adj,  level: A2, gloss: kind }
+  - { lemma: snäll,      pos: adj,  level: A2, gloss: kind, picture: snall }
   - { lemma: rolig,      pos: adj,  level: A2, gloss: "fun, funny" }
 
 
@@ -74,7 +74,7 @@ words:
   - { lemma: låna,         pos: verb, level: B2, gloss: "to borrow, låna ut = to lend" }
   - { lemma: tacka,        pos: verb, level: B2, gloss: "to thank" }
   - { lemma: gifta,        pos: verb, level: B2, gloss: "gifta sig = to get married" }
-  - { lemma: lycklig,      pos: adj,  level: B2, gloss: happy }
+  - { lemma: lycklig,      pos: adj,  level: B2, gloss: happy, picture: lycklig }
   - { lemma: vacker,       pos: adj,  level: B2, gloss: beautiful }
   - { lemma: underbar,     pos: adj,  level: B2, gloss: wonderful }
 

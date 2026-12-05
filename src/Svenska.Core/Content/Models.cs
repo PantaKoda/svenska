@@ -40,6 +40,11 @@ public sealed class Word
     public Level Level { get; set; }
     public string Gloss { get; set; } = "";
     public string? Svg { get; set; }
+    /// <summary>
+    /// The word's picture in content/pictures: &lt;name&gt;.svg shows one, &lt;name&gt;-many.svg
+    /// several (for the plural). Nouns and adjectives (a face: arg, three faces: arga).
+    /// </summary>
+    public string? Picture { get; set; }
     /// <summary>Hand-written forms for words missing in saldo.db (form name → form).</summary>
     public Dictionary<string, string>? Forms { get; set; }
     public bool Review { get; set; }
@@ -193,4 +198,19 @@ public sealed class Course
     /// <summary>In course order.</summary>
     public List<Unit> Units { get; set; } = [];
     public List<GeneratedFile> Generated { get; set; } = [];
+    public List<PictureSet> PictureSets { get; set; } = [];
+}
+
+/// <summary>
+/// One entry of content/pictures.yaml: words with pictures, practised together with
+/// picture exercises outside the unit order ("Frukt och grönt").
+/// </summary>
+public sealed class PictureSet
+{
+    public string Id { get; set; } = "";
+    public string Title { get; set; } = "";
+    /// <summary>The title in English.</summary>
+    public string En { get; set; } = "";
+    /// <summary>Lemmas of pack nouns that have a picture.</summary>
+    public List<string> Words { get; set; } = [];
 }

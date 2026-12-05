@@ -14,7 +14,7 @@ words:
   - { lemma: skida,      pos: noun, gender: en,  level: B1, gloss: "ski (åka skidor = to ski)" }
   - { lemma: springa,    pos: verb, level: B1, gloss: "to run; past: ran; pp: run" }
   - { lemma: hoppa,      pos: verb, level: B1, gloss: "to jump" }
-  - { lemma: duktig,     pos: adj,  level: B1, gloss: "good (at something), capable" }
+  - { lemma: duktig,     pos: adj,  level: B1, gloss: "good (at something), capable", picture: duktig }
   - { lemma: aktiv,      pos: adj,  level: B1, gloss: active }
   - { lemma: lat,        pos: adj,  level: B1, gloss: lazy }
   - { lemma: spännande,  pos: adj,  level: B1, gloss: exciting }
@@ -116,7 +116,7 @@ words:
   - { lemma: hus,      pos: noun, gender: ett, level: B1, gloss: house }
   - { lemma: utsikt,   pos: noun, gender: en,  level: B1, gloss: view }
   - { lemma: lax,      pos: noun, gender: en,  level: B1, gloss: salmon }
-  - { lemma: svamp,    pos: noun, gender: en,  level: B1, gloss: mushroom }
+  - { lemma: svamp,    pos: noun, gender: en,  level: B1, gloss: mushroom, picture: svamp }
   - { lemma: bär,      pos: noun, gender: ett, level: B1, gloss: berry }
   - { lemma: smak,     pos: noun, gender: en,  level: B1, gloss: "taste, flavour" }
   - { lemma: steka,    pos: verb, level: B1, gloss: "to fry" }
@@ -220,7 +220,7 @@ words:
   - { lemma: pynta,       pos: verb, level: B2, gloss: "to decorate" }
   - { lemma: sång,        pos: noun, gender: en,  level: B2, gloss: song }
   - { lemma: sill,        pos: noun, gender: en,  level: B2, gloss: herring }
-  - { lemma: jordgubbe,   pos: noun, gender: en,  level: B2, gloss: strawberry }
+  - { lemma: jordgubbe,   pos: noun, gender: en,  level: B2, gloss: strawberry, picture: jordgubbe }
   - { lemma: krans,       pos: noun, gender: en,  level: B2, gloss: wreath }
   - { lemma: fyrverkeri,  pos: noun, gender: ett, level: B2, gloss: fireworks }
   - { lemma: nyår,        pos: noun, gender: ett, level: B2, gloss: "New Year" }
@@ -234,7 +234,7 @@ words:
   - { lemma: pessimist,  pos: noun, gender: en,  level: B2, gloss: pessimist }
   - { lemma: optimist,   pos: noun, gender: en,  level: B2, gloss: optimist }
   - { lemma: gnälla,     pos: verb, level: B2, gloss: "to whine, to moan" }
-  - { lemma: irriterad,  pos: adj,  level: B2, gloss: "irritated, annoyed" }
+  - { lemma: irriterad,  pos: adj,  level: B2, gloss: "irritated, annoyed", picture: irriterad }
   - { lemma: reparera,   pos: verb, level: B2, gloss: "to repair" }
   - { lemma: spricka,    pos: verb, level: B2, gloss: "to crack; past: cracked; pp: cracked" }
   - { lemma: apparat,    pos: noun, gender: en,  level: B2, gloss: "appliance, device" }

@@ -52,19 +52,27 @@ words:
   - { lemma: egenskap,     pos: noun, gender: en,  level: B2, gloss: "quality, characteristic" }
   - { lemma: humör,        pos: noun, gender: ett, level: B2, gloss: "mood, temper" }
   - { lemma: relation,     pos: noun, gender: en,  level: B2, gloss: relationship }
-  - { lemma: rädd,         pos: adj,  level: B2, gloss: "afraid (rädd för)" }
-  - { lemma: arg,          pos: adj,  level: B2, gloss: "angry (arg på)" }
-  - { lemma: stolt,        pos: adj,  level: B2, gloss: "proud (stolt över)" }
+  - { lemma: rädd,         pos: adj,  level: B2, gloss: "afraid (rädd för)", picture: radd }
+  - { lemma: arg,          pos: adj,  level: B2, gloss: "angry (arg på)", picture: arg }
+  - { lemma: stolt,        pos: adj,  level: B2, gloss: "proud (stolt över)", picture: stolt }
   - { lemma: nyfiken,      pos: adj,  level: B2, gloss: "curious (nyfiken på)" }
-  - { lemma: blyg,         pos: adj,  level: B2, gloss: shy }
+  - { lemma: blyg,         pos: adj,  level: B2, gloss: shy, picture: blyg }
   - { lemma: ärlig,        pos: adj,  level: B2, gloss: honest }
   - { lemma: envis,        pos: adj,  level: B2, gloss: stubborn }
   - { lemma: generös,      pos: adj,  level: B2, gloss: generous }
   - { lemma: tålmodig,     pos: adj,  level: B2, gloss: patient }
-  - { lemma: besviken,     pos: adj,  level: B2, gloss: "disappointed (besviken på)" }
-  - { lemma: förvånad,     pos: adj,  level: B2, gloss: "surprised (förvånad över)" }
-  - { lemma: nervös,       pos: adj,  level: B2, gloss: nervous }
-  - { lemma: avundsjuk,    pos: adj,  level: B2, gloss: "jealous, envious (avundsjuk på)" }
+  - { lemma: besviken,     pos: adj,  level: B2, gloss: "disappointed (besviken på)", picture: besviken }
+  - { lemma: förvånad,     pos: adj,  level: B2, gloss: "surprised (förvånad över)", picture: forvanad }
+  - { lemma: nervös,       pos: adj,  level: B2, gloss: nervous, picture: nervos }
+  - { lemma: avundsjuk,    pos: adj,  level: B2, gloss: "jealous, envious (avundsjuk på)", picture: avundsjuk }
+  # B2: more feelings, for the picture practice (pictures.yaml: kanslor)
+  - { lemma: sur,          pos: adj,  level: B2, gloss: "sulky, grumpy", picture: sur }
+  - { lemma: uttråkad,     pos: adj,  level: B2, gloss: bored, picture: uttrakad }
+  - { lemma: fundersam,    pos: adj,  level: B2, gloss: "thoughtful, wondering", picture: fundersam }
+  - { lemma: skeptisk,     pos: adj,  level: B2, gloss: "skeptical (this is strange)", picture: skeptisk }
+  - { lemma: generad,      pos: adj,  level: B2, gloss: embarrassed, picture: generad }
+  - { lemma: smart,        pos: adj,  level: B2, gloss: "smart, clever", picture: smart }
+  - { lemma: elak,         pos: adj,  level: B2, gloss: "mean, nasty", picture: elak }
   - { lemma: lita,         pos: verb, level: B2, gloss: "lita på = to trust" }
   - { lemma: längta,       pos: verb, level: B2, gloss: "längta efter = to long for" }
   - { lemma: verka,        pos: verb, level: B2, gloss: "to seem" }

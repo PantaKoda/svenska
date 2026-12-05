@@ -1,0 +1,12 @@
+{
+  "name": "svenska-pictures",
+  "private": true,
+  "description": "Draws content/pictures/*.svg (hand-drawn style, plain SVG paths).",
+  "type": "module",
+  "scripts": {
+    "draw": "node draw.mjs"
+  },
+  "dependencies": {
+    "roughjs": "4.6.6"
+  }
+}

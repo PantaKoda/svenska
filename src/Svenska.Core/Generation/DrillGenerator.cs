@@ -126,14 +126,95 @@ public sealed class DrillGenerator(Course course, ISaldoLexicon saldo)
 
     public const string ThemePrefix = "theme-";
 
+    public const string PicturePrefix = "pictures-";
+
     /// <summary>
-    /// Every file that belongs in content/generated/: one per unit with a core section and
-    /// one per theme pack that gives any drills.
+    /// Every file that belongs in content/generated/: one per unit with a core section, one
+    /// per theme pack that gives any drills and one per picture set.
     /// </summary>
     public List<GenerationResult> GenerateAll() =>
         course.Units.Where(u => u.Core != null).Select(Generate)
             .Concat(course.Packs.Select(GenerateTheme).Where(r => r.File.Items.Count > 0))
+            .Concat(course.PictureSets.Select(GeneratePictures).Where(r => r.File.Items.Count > 0))
             .ToList();
+
+    /// <summary>
+    /// The picture exercises of a picture set (generated/pictures-&lt;set&gt;.yaml): for every
+    /// word and every form of <see cref="ExerciseText.PictureFormsOf"/> (four for a noun, two
+    /// for an adjective), a picture_choose and a picture_write item. What is heard is the form
+    /// itself ("tomaterna", "arga"). The definite plural is always included: picture practice
+    /// stands outside the level order.
+    /// </summary>
+    public GenerationResult GeneratePictures(PictureSet set)
+    {
+        var id = PicturePrefix + set.Id;
+        var notes = new SortedSet<string>(StringComparer.Ordinal);
+        var random = new Random(id.Aggregate(17, (hash, c) => unchecked(hash * 31 + c)));
+        var words = set.Words.Select(_vocabulary.Find)
+            .Where(w => w is { Picture: not null } && ExerciseText.PictureFormsOf(w.Pos).Length > 0).Select(w => w!).ToList();
+        foreach (var lemma in set.Words.Where(l => words.All(w => w.Lemma != l)))
+            notes.Add($"{lemma}: not a noun or adjective with a picture in a pack");
+
+        var items = new List<ExerciseItem>();
+        foreach (var word in words)
+        {
+            var others = words.Where(w => w != word).ToList();
+            foreach (var form in ExerciseText.PictureFormsOf(word.Pos))
+            {
+                var forms = WordForms.PictureForm(word, form, saldo);
+                if (forms.Count == 0)
+                {
+                    notes.Add($"{word.Lemma}: no {WordForms.Label(form)} form in SALDO or the pack");
+                    continue;
+                }
+                if (forms.Count > 1)
+                    notes.Add($"{word.Lemma}: several {WordForms.Label(form)} forms ({string.Join(" / ", forms)}); " +
+                              "the first is used, give forms: in the pack to choose");
+                var heard = forms[0];
+                var many = ExerciseText.IsPluralForm(form);
+                List<string> grammar = WordForms.PictureGrammar(word, form) is { } needs ? [needs] : [];
+
+                if (others.Count >= 2)
+                {
+                    // The same word in the other number, and two other words (one shown as one
+                    // thing, one as several): both the word and the number count.
+                    var first = others[random.Next(others.Count)];
+                    var rest = others.Where(w => w != first).ToList();
+                    var second = rest[random.Next(rest.Count)];
+                    items.Add(new ExerciseItem
+                    {
+                        Type = ExerciseText.PictureChoose,
+                        Lemma = word.Lemma,
+                        Form = form,
+                        Sv = heard,
+                        Answer = ExerciseText.PictureOption(word.Lemma, many),
+                        Options =
+                        [
+                            ExerciseText.PictureOption(word.Lemma, many),
+                            ExerciseText.PictureOption(word.Lemma, !many),
+                            ExerciseText.PictureOption(first.Lemma, many),
+                            ExerciseText.PictureOption(second.Lemma, !many),
+                        ],
+                        Grammar = grammar,
+                        Words = [word.Lemma],
+                    });
+                }
+                items.Add(new ExerciseItem
+                {
+                    Type = ExerciseText.PictureWrite,
+                    Lemma = word.Lemma,
+                    Form = form,
+                    Sv = heard,
+                    Answer = heard,
+                    Grammar = [.. grammar],
+                    Words = [word.Lemma],
+                });
+            }
+        }
+        if (words.Count < 3)
+            notes.Add("fewer than three words: no picture_choose items");
+        return new GenerationResult(new GeneratedFile { Unit = id, Items = items }, [.. notes]);
+    }
 
     /// <summary>
     /// The drills for practising a theme pack outside the unit order (generated/theme-&lt;pack&gt;.yaml).

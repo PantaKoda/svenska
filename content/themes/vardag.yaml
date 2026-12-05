@@ -53,7 +53,7 @@ words:
   - { lemma: jämföra,  pos: verb, level: B1, gloss: to compare }
   - { lemma: röka,     pos: verb, tags: [action_intrans], level: B1, gloss: to smoke }
   - { lemma: sakna,    pos: verb, level: B1, gloss: to miss (someone) }
-  - { lemma: stressad, pos: adj,  level: B1, gloss: stressed }
+  - { lemma: stressad, pos: adj,  level: B1, gloss: stressed, picture: stressad }
   - { lemma: frisk,    pos: adj,  level: B1, gloss: healthy }
   - { lemma: ensam,    pos: adj,  level: B1, gloss: "alone, lonely" }
   # B2: balance in everyday life

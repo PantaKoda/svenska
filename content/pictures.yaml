@@ -1,0 +1,19 @@
+# Picture sets: words with a picture, practised together with picture exercises
+# (picture_choose, picture_write) outside the unit order. Each word is a noun or an
+# adjective in a theme pack with `picture: <name>`; its drawings are pictures/<name>.svg
+# (one) and <name>-many.svg (several), drawn by tools/pictures/draw.mjs. A noun is asked
+# in four forms (en tomat, tomaten, tomater, tomaterna), an adjective in two: one person
+# (arg) and several people (arga). The generator writes generated/pictures-<id>.yaml.
+
+- id: frukt-gront
+  title: "Frukt och grönt"
+  en: "Fruit and vegetables"
+  words: [äpple, banan, apelsin, päron, citron, vindruva, jordgubbe, plommon, melon, kiwi,
+          tomat, gurka, morot, potatis, lök, paprika, svamp, avokado, rödbeta, ärta]
+
+- id: kanslor
+  title: "Känslor"
+  en: "Feelings"
+  words: [glad, lycklig, nöjd, ledsen, besviken, arg, irriterad, sur, rädd, orolig,
+          nervös, stressad, trött, uttråkad, förvånad, förvirrad, fundersam, skeptisk, stolt, lugn,
+          sjuk, kär, generad, blyg, smart, duktig, snäll, elak, hungrig, avundsjuk]

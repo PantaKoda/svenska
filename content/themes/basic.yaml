@@ -164,7 +164,7 @@ words:
   - { lemma: viktig,   pos: adj,  level: B1, gloss: important }
   - { lemma: vanlig,   pos: adj,  level: B1, gloss: "common, usual" }
   - { lemma: enkel,    pos: adj,  level: B1, gloss: "simple, single" }
-  - { lemma: lugn,     pos: adj,  level: B1, gloss: calm }
+  - { lemma: lugn,     pos: adj,  level: B1, gloss: calm, picture: lugn }
   - { lemma: hel,      pos: adj,  level: B1, gloss: "whole, undamaged" }
 
   # place and direction

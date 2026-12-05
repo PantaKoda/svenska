@@ -17,3 +17,6 @@ data/voices/
 # course books kept beside the repo, never committed
 /A/
 /B/
+
+# tools/pictures (npm install)
+node_modules/
